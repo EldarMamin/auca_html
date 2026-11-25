@@ -1,0 +1,127 @@
+/* Product illustrations: original OpenMoji SVGs from the online open-source collection.
+   Licensed CC BY-SA 4.0. See SVG_SOURCES.txt for source and attribution.
+   The SVGs load from jsDelivr (internet connection needed).
+   Assignment 8: responsive product layout using CSS Flexbox.
+   No @media rules, no position rules, no added margins or padding.
+   The five cards grow to fill EVERY row, including incomplete rows. */
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f6f7fa;
+    color: #252934;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.container > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 230px;
+    min-width: 230px;
+    min-height: 455px;
+    border: 1px solid #d9dfe7;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.image {
+    height: 200px;
+    background-size: 170px 170px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f1f4f8;
+    flex-shrink: 0;
+}
+
+.box1 .image {
+    background-image: url("https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/1F3A7.svg");
+}
+
+.box2 .image {
+    background-image: url("https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/1F4F7.svg");
+}
+
+.box3 .image {
+    background-image: url("https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/1F392.svg");
+}
+
+.box4 .image {
+    background-image: url("https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/231A.svg");
+}
+
+.box5 .image {
+    background-image: url("https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@master/color/svg/1F45F.svg");
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 9px;
+    background: #fff;
+}
+
+.info h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #182134;
+}
+
+.info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #a02434;
+}
+
+.info p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5b6472;
+}
+
+.info ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style-type: none;
+    gap: 5px;
+    align-content: flex-start;
+}
+
+.info li {
+    padding: 0;
+    color: #913245;
+    background: #fce1e7;
+    border: 1px solid #f4bdc8;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+button {
+    display: block;
+    width: 100%;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    background: #a52535;
+    color: white;
+    font: 700 14px Tahoma, sans-serif;
+    cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+    background: #7b1b28;
+}
