@@ -1,0 +1,15 @@
+MercyMed — Team 3 editable working copy
+Original designer: Eldar Mamin
+Original classroom submission (DO NOT MODIFY): https://eldarmamin.github.io/auca_html/hw6/
+Working preview after copying this folder to auca_html main branch:
+https://eldarmamin.github.io/auca_html/team3-mercymed/
+
+For the AI Lab Part A:
+1. The team lead adds this team3-mercymed folder to the GitHub repo and pushes it.
+2. Do not change or rename the original hw6 folder.
+3. Open the working preview URL, check the layout and internal navigation.
+4. The team lead posts ONE thread in Team 3's Buzz channel with the working preview URL and original designer name.
+5. Teammates open the preview and report that it works (or any missing pages/assets).
+
+Edit files in team3-mercymed only. Use index.html as the homepage.
+The request/appointment page is a prototype; no live patient data is submitted.
