@@ -29,6 +29,8 @@
     }
   }
 
+  let updateTeamResults = () => {};
+
   function applyLanguage(next) {
     if (!validLangs.includes(next)) return;
     lang = next;
@@ -40,7 +42,7 @@
     document.querySelectorAll('option[data-en]').forEach(el => {
       if (el.dataset[next] !== undefined) el.textContent = el.dataset[next];
     });
-    ['aria-label', 'alt'].forEach(attribute => {
+    ['aria-label', 'alt', 'placeholder'].forEach(attribute => {
       document.querySelectorAll('[data-' + attribute + '-en]').forEach(el => {
         const value = el.getAttribute('data-' + attribute + '-' + next);
         if (value !== null) el.setAttribute(attribute, value);
@@ -50,6 +52,7 @@
     const notice = document.querySelector('.ky-notice');
     if (notice) notice.hidden = next !== 'ky';
     if (menuButton) setMenuOpen(mobileMenu && !mobileMenu.hidden);
+    updateTeamResults();
     try { localStorage.setItem('mm-lang', next); } catch (_) {}
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.lang)));
@@ -114,14 +117,49 @@
   }
 
   const filters = document.querySelectorAll('.filter-btn');
-  if (filters.length) {
-    filters.forEach(btn => btn.addEventListener('click', () => {
-      const category = btn.dataset.filter;
-      filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      document.querySelectorAll('.team-member').forEach(member => {
-        member.hidden = category !== 'all' && member.dataset.specialty !== category;
+  const teamQuery = document.getElementById('team-query');
+  if (filters.length && teamQuery) {
+    const members = [...document.querySelectorAll('.team-member')];
+    const reset = document.getElementById('team-reset');
+    const count = document.getElementById('team-result-count');
+    const empty = document.getElementById('team-empty');
+    let category = 'all';
+    const normalize = value => value.normalize('NFKC').toLocaleLowerCase().replace(/ё/g, 'е').trim();
+    // Index all supplied languages, so switching language preserves useful results.
+    const searchable = new Map(members.map(member => [member, normalize(
+      [...member.querySelectorAll('h2, .member-role, .member-description')].map(el =>
+        el.textContent + ' ' + [...el.querySelectorAll('[data-en]')].map(tr =>
+          ['en', 'ru', 'ky'].map(key => tr.dataset[key] || '').join(' ')
+        ).join(' ')
+      ).join(' ')
+    )]));
+    updateTeamResults = () => {
+      const words = normalize(teamQuery.value).split(/\s+/).filter(Boolean);
+      let visible = 0;
+      members.forEach(member => {
+        const matches = (category === 'all' || member.dataset.specialty === category) &&
+          words.every(word => searchable.get(member).includes(word));
+        member.hidden = !matches;
+        if (matches) visible++;
       });
+      const labels = { en: 'Specialists found', ru: 'Найдено специалистов', ky: 'Табылган адистер' };
+      count.textContent = labels[lang] + ': ' + visible + ' / ' + members.length;
+      empty.hidden = visible !== 0;
+      reset.hidden = !teamQuery.value && category === 'all';
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+    };
+    filters.forEach(button => button.addEventListener('click', () => {
+      category = button.dataset.filter;
+      updateTeamResults();
     }));
+    teamQuery.addEventListener('input', updateTeamResults);
+    reset.addEventListener('click', () => {
+      category = 'all';
+      teamQuery.value = '';
+      updateTeamResults();
+      teamQuery.focus();
+    });
+    updateTeamResults();
   }
 
   const demoForm = document.getElementById('demo-booking');

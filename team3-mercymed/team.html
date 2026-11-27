@@ -185,6 +185,17 @@
       Staff names and specialties are based on client-provided material; team details and photo permissions require clinic approval before public launch.
      </span>
     </p>
+    <div class="team-search">
+     <label for="team-query"><span class="tr" data-en="Find your specialist" data-ru="Найдите своего специалиста" data-ky="Өз адисиңизди табыңыз">Find your specialist</span></label>
+     <div class="team-search-row">
+      <div class="team-search-field">
+       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+       <input id="team-query" type="search" autocomplete="off" aria-describedby="team-search-hint" placeholder="Name or specialty" data-placeholder-en="Name or specialty" data-placeholder-ru="Имя или специальность" data-placeholder-ky="Аты же адистиги"/>
+      </div>
+      <button id="team-reset" class="btn btn-outline" type="button" hidden><span class="tr" data-en="Reset" data-ru="Сбросить" data-ky="Тазалоо">Reset</span></button>
+     </div>
+     <p id="team-search-hint" class="muted"><span class="tr" data-en="Search by name or area of care, then narrow the results with a specialty filter." data-ru="Ищите по имени или направлению, затем уточняйте результаты фильтром специальности." data-ky="Аты же багыты боюнча издеп, натыйжаларды адистик боюнча чыпкалаңыз.">Search by name or area of care, then narrow the results with a specialty filter.</span></p>
+    </div>
     <div aria-label="Filter by specialty" data-aria-label-en="Filter by specialty" data-aria-label-ru="Фильтр по специальности" data-aria-label-ky="Адистик боюнча чыпкалоо" class="filter-bar" role="group">
      <button aria-pressed="true" class="filter-btn" data-filter="all" type="button">
       <span class="tr" data-en="All" data-ky="&Bcy;&acy;&acy;&rcy;&ycy;" data-ru="&Vcy;&scy;&iecy;">
@@ -222,6 +233,8 @@
       </span>
      </button>
     </div>
+    <p id="team-result-count" class="team-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="team-empty" class="notice" hidden><span class="tr" data-en="No matching specialists. Try another name or reset the filters." data-ru="Специалисты не найдены. Попробуйте другое имя или сбросьте фильтры." data-ky="Адистер табылган жок. Башка ат менен издеңиз же чыпкаларды тазалаңыз.">No matching specialists. Try another name or reset the filters.</span></div>
     <ul class="team-grid">
      <li class="team-member" data-specialty="doula" id="member-alieva">
       <div aria-label="Portrait placeholder for Mahabat Alieva, Director / Doula. Photo approval pending." data-aria-label-en="Portrait placeholder for Mahabat Alieva, Director / Doula. Photo approval pending." data-aria-label-ru="Фото Mahabat Alieva ожидает согласования." data-aria-label-ky="Mahabat Alieva: сүрөт макулдукту күтүүдө." class="team-portrait-placeholder" role="img">
