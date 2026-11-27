@@ -14,9 +14,12 @@
   const mobileMenu = document.getElementById('mobile-menu');
   const moreMenu = document.querySelector('.nav-more');
 
+  const header = document.querySelector('.site-header');
+
   function setMenuOpen(opening) {
     if (!menuButton || !mobileMenu) return;
     mobileMenu.hidden = !opening;
+    if (opening) header?.classList.remove('header-hidden');
     menuButton.setAttribute('aria-expanded', String(opening));
     menuButton.setAttribute('aria-label', menuButton.dataset['aria' + lang[0].toUpperCase() + lang.slice(1)] || menuButton.dataset.ariaEn || 'Menu');
     menuButton.querySelector('.menu-lines').textContent = opening ? '✕' : '☰';
@@ -36,6 +39,12 @@
     });
     document.querySelectorAll('option[data-en]').forEach(el => {
       if (el.dataset[next] !== undefined) el.textContent = el.dataset[next];
+    });
+    ['aria-label', 'alt'].forEach(attribute => {
+      document.querySelectorAll('[data-' + attribute + '-en]').forEach(el => {
+        const value = el.getAttribute('data-' + attribute + '-' + next);
+        if (value !== null) el.setAttribute(attribute, value);
+      });
     });
     document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
     const notice = document.querySelector('.ky-notice');
@@ -65,6 +74,44 @@
       menuButton?.focus();
     }
   });
+
+  // Keep mobile navigation available on upward scroll, focus and open menus.
+  if (header) {
+    const mobileViewport = window.matchMedia('(max-width: 1000px)');
+    let previousY = Math.max(0, window.scrollY);
+    let distance = 0;
+    let lastDirection = 0;
+    let scheduled = false;
+    function updateHeader() {
+      scheduled = false;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - previousY;
+      previousY = y;
+      const direction = Math.sign(delta);
+      if (direction && direction !== lastDirection) distance = 0;
+      if (direction) lastDirection = direction;
+      distance += delta;
+      const keepVisible = !mobileViewport.matches || y <= header.offsetHeight ||
+        (mobileMenu && !mobileMenu.hidden) || header.contains(document.activeElement);
+      if (keepVisible) {
+        header.classList.remove('header-hidden');
+        distance = 0;
+      } else if (Math.abs(distance) >= 12) {
+        header.classList.toggle('header-hidden', distance > 0);
+        distance = 0;
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!scheduled) { scheduled = true; window.requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      header.classList.remove('header-hidden');
+      previousY = Math.max(0, window.scrollY);
+      distance = 0;
+    });
+    header.addEventListener('focusin', () => header.classList.remove('header-hidden'));
+    updateHeader();
+  }
 
   const filters = document.querySelectorAll('.filter-btn');
   if (filters.length) {

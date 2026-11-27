@@ -171,3 +171,14 @@ p{margin-bottom:0}.muted{color:var(--muted)}.red{color:var(--red)}
 .specialties-index .text-link{margin-top:12px}.specialties-index .specialties-disclaimer{margin-top:14px;font-size:.8rem}
 .about-education-link{background:var(--surface);border-radius:20px;padding-block:30px}.about-education-link h2{font-size:1.35rem}
 .about-education-link p{color:var(--muted);max-width:760px}.about-education-link .text-link{margin-top:15px}
+
+
+/* Team lab: mobile reading space and service navigation. */
+.site-header{transition:transform .2s ease}
+@media (max-width:1000px){.site-header.header-hidden{transform:translateY(-100%)}.site-header:focus-within{transform:translateY(0)}}
+.service-jump-links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.service-jump-links a{border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-weight:600}
+.service-jump-links a:hover{border-color:var(--red);color:var(--red)}
+#care,#appointments,#tests{scroll-margin-top:110px}
+@media (prefers-reduced-motion:reduce){.site-header{transition:none}}
+@media (max-width:560px){.split-callout{width:calc(100% - 36px)}}
